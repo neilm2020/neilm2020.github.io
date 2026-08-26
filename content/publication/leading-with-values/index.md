@@ -1,7 +1,7 @@
 ---
 title: "Leading with Values: Strategies for Making Ethical Decisions in Business and Life"
 date: 2022-02-01
-weight: 1
+weight: 2
 authors:
   - "Neil Malhotra"
   - "Ken Shotts"
@@ -13,5 +13,7 @@ image_credit: "Cover image from Cambridge University Press"
 links:
   - name: "Publisher's Version"
     url: "https://www.cambridge.org/core/books/leading-with-values/6F69C69C9635C7017973B5375E87B3F0"
+  - name: "Amazon"
+    url: "https://www.amazon.com/dp/1108841198"
 tags: ["Business and Society"]
 ---

@@ -22,22 +22,32 @@
   {{/* Books */}}
   <section class="nm-section" id="books">
     <h2>Books</h2>
+    {{ $books := sort (where (where site.RegularPages "Section" "publication") "Params.publication_types" "intersect" (slice "book")) "Params.weight" }}
+    {{/* The grid is two columns. When the number of books is odd, the first
+         (newest) one spans the full width, so the last row is never a lone
+         card in a half-empty row. Works for any count, now and later. */}}
+    {{ $oddCount := eq (mod (len $books) 2) 1 }}
     <div class="nm-books">
-      {{ range sort (where (where site.RegularPages "Section" "publication") "Params.publication_types" "intersect" (slice "book")) "Params.weight" }}
-        <div class="nm-book">
-          {{ with .Resources.GetMatch "featured.*" }}
+      {{ range $i, $book := $books }}
+        <div class="nm-book{{ if and $oddCount (eq $i 0) }} nm-book-wide{{ end }}">
+          {{ with $book.Resources.GetMatch "featured.*" }}
             <div class="nm-book-cover">
-              <a href="{{ $.RelPermalink }}"><img src="{{ .RelPermalink }}" alt="Cover of {{ $.Title }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" /></a>
+              <a href="{{ $book.RelPermalink }}"><img src="{{ .RelPermalink }}" alt="Cover of {{ $book.Title }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" /></a>
             </div>
           {{ end }}
           <div class="nm-book-info">
-            <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+            <h3><a href="{{ $book.RelPermalink }}">{{ $book.Title }}</a></h3>
+            {{ $authors := $book.Params.authors | default slice }}
             <p class="nm-book-meta">
-              {{ delimit (.Params.authors | default slice) ", " " and " }}{{ if .Params.editor }} (editor){{ end }} &middot; {{ .Params.publisher }}, {{ .Date.Format "2006" }}
+              {{/* Oxford comma for 3+ authors, matching citation_row.html. */}}
+              {{ delimit $authors ", " (cond (gt (len $authors) 2) ", and " " and ") }}{{ if $book.Params.editor }} (editor){{ end }} &middot; {{ $book.Params.publisher }}, {{ $book.Date.Format "2006" }}
             </p>
-            <p class="nm-book-desc">{{ .Params.summary }}</p>
-            {{ range .Params.links }}
-              <a class="nm-btn nm-btn-outline" href="{{ .url }}" rel="noopener">{{ .name }}</a>
+            <p class="nm-book-desc">{{ $book.Params.summary }}</p>
+            {{/* External links pass through; internal ones (e.g. "majorityopinions/")
+                 go through relURL so they stay correct under any base path. */}}
+            {{ range $book.Params.links }}
+              {{ $href := cond (hasPrefix .url "http") .url (relURL .url) }}
+              <a class="nm-btn nm-btn-outline" href="{{ $href }}" rel="noopener">{{ .name }}</a>
             {{ end }}
           </div>
         </div>
@@ -51,7 +61,7 @@
     <p class="nm-section-sub">Representative Publications</p>
     {{ $pubPages := where site.RegularPages "Section" "publication" }}
     {{ range $i, $area := site.Data.research_areas.areas }}
-      <details class="nm-area"{{ if eq $i 0 }} open{{ end }}>
+      <details class="nm-area">
         <summary>{{ $area.name }}</summary>
         <div class="nm-area-body">
           <p class="nm-area-desc">{{ $area.description }}</p>

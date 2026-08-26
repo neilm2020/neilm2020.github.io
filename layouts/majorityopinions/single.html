@@ -1,0 +1,74 @@
+{{/* Data archive page for a book: cover + publisher's summary, a citation
+     request, then the downloadable files grouped by kind. The wave list and
+     file names live in the page's own front matter; sizes are read from disk
+     at build time, so replacing a file needs no edit here. */}}
+{{ define "main" }}
+{{ $dir := .Params.archive_dir }}
+
+{{/* file name -> size in bytes, for the whole archive directory */}}
+{{ $sizes := dict }}
+{{ range os.ReadDir (printf "static/%s" $dir) }}
+  {{ $sizes = merge $sizes (dict .Name .Size) }}
+{{ end }}
+
+{{/* the book this archive belongs to, resolved from its directory slug */}}
+{{ $book := false }}
+{{ range where site.RegularPages "Section" "publication" }}
+  {{ if eq (path.Base (path.Dir .File.Path)) $.Params.book }}{{ $book = . }}{{ end }}
+{{ end }}
+
+<main id="main-content" class="nm-page">
+  <article>
+    {{ partial "breadcrumbs.html" . }}
+    <h1>{{ .Title }}</h1>
+
+    <div class="nm-archive-head">
+      {{ with $book }}
+        {{ with .Resources.GetMatch "featured.*" }}
+          <div class="nm-archive-cover">
+            <a href="{{ $book.RelPermalink }}"><img src="{{ .RelPermalink }}" alt="Cover of {{ $book.Title }}" width="{{ .Width }}" height="{{ .Height }}" /></a>
+          </div>
+        {{ end }}
+      {{ end }}
+      <div class="nm-archive-intro nm-prose">
+        {{ .Content }}
+      </div>
+    </div>
+
+    <div class="nm-archive-note">
+      <p>This website contains the survey data, questionnaires, and codebooks. If you use the data, we kindly ask that you cite the book in your research.</p>
+      {{ with $book }}
+        <p class="nm-archive-cite">{{ partial "citation_row.html" . }}</p>
+      {{ end }}
+    </div>
+
+    <h2 class="nm-archive-h2">Survey Data</h2>
+    <ul class="nm-file-list">
+      {{ range .Params.waves }}
+        <li>
+          <a href="{{ (printf "%s/%s" $dir .data) | relURL }}">{{ .year }} Survey Data</a>
+          <span class="nm-file-meta">Stata&nbsp;.dta{{ with index $sizes .data }} &middot; {{ partial "filesize.html" . }}{{ end }}</span>
+        </li>
+      {{ end }}
+    </ul>
+
+    <h2 class="nm-archive-h2">Questionnaires</h2>
+    <ul class="nm-file-list">
+      {{ range .Params.waves }}
+        <li>
+          <a href="{{ (printf "%s/%s" $dir .questionnaire) | relURL }}">{{ .year }} Questionnaire</a>
+          <span class="nm-file-meta">PDF{{ with index $sizes .questionnaire }} &middot; {{ partial "filesize.html" . }}{{ end }}</span>
+        </li>
+      {{ end }}
+    </ul>
+
+    <h2 class="nm-archive-h2">Codebook</h2>
+    <ul class="nm-file-list">
+      <li>
+        <a href="{{ (printf "%s/%s" $dir .Params.codebook) | relURL }}">Codebook (all waves)</a>
+        <span class="nm-file-meta">Excel&nbsp;.xlsx{{ with index $sizes .Params.codebook }} &middot; {{ partial "filesize.html" . }}{{ end }}</span>
+      </li>
+    </ul>
+  </article>
+</main>
+{{ end }}

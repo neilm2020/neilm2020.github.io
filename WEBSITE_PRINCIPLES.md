@@ -46,7 +46,12 @@ The site is forced light mode. A custom Hugo Blox color theme lives at
   has `build.render: never`; individual publication pages still render and are
   linked from the homepage accordions.
 - Books use `publication_types: ["book"]` and a `featured.jpg` cover in the
-  bundle (auto-discovered by templates).
+  bundle (auto-discovered by templates). Ordering is by `weight` (lowest
+  first); newest book gets `weight: 1` and the others shift down.
+- The Books grid is two columns. When the book count is **odd**, the first
+  (newest) card gets `nm-book-wide` and spans the full width, so the grid never
+  ends in a half-empty row. This is computed from `len $books`, so it keeps
+  working as books are added — nothing to adjust by hand.
 - The site intentionally features only representative works (per the owner's
   information form). The complete list lives in the C.V. PDF.
 
@@ -56,6 +61,8 @@ The site is forced light mode. A custom Hugo Blox color theme lives at
 |------|------|
 | `landing/home.html` | Hero (photo left / text right, stacked on mobile) + Books + research-area accordions (`<details>`, no JS) with a "Representative Publications" subtitle. Anchors `#books`, `#research-areas` have `scroll-margin-top`. |
 | `publication/single.html` | Citation header, cover, link buttons, See Also. Publication-type labels are deliberately not shown. |
+| `majorityopinions/single.html` | Data archive for *Majority Opinions*: cover + publisher's summary, citation request (via `citation_row.html`), then files grouped as Survey Data / Questionnaires / Codebook. Waves come from the page's front matter; file sizes from `os.ReadDir` at build time. |
+| `_partials/filesize.html` | Bytes to a human string (`KB` under 1 MB, else `MB`). Context: an integer. |
 | `_partials/citation_row.html` | Single source of the dense citation line (owner's name bolded; books italic + publisher, articles quoted + journal). |
 | `_partials/related_finder.html` | Build-time "See Also": explicit `related_*` overrides win, then scoring (+2 shared title token, +1 shared author last name, +2 shared tag), threshold 4, cap 8, title-dedup. |
 | `_partials/components/headers/navbar.html` | Brand = owner's name (links home), nav right, search = icon only, CSS-checkbox hamburger on mobile. |
@@ -94,3 +101,33 @@ even if the repo is renamed or moved to a user site.
   page, dropped the phone number from Contact, obfuscated the email address,
   replaced the C.V. PDF, and added the "Representative Publications" subtitle
   under Research Areas.
+
+## Later revisions
+
+- 2026-08-26: Research Areas accordions now all start **closed** (the first one
+  previously carried `open`). Added the third book, *Majority Opinions*
+  (Jessee, Malhotra, and Sen; Cambridge University Press, 2026), and introduced
+  the odd-count full-width Books card described above. Author lists now use an
+  Oxford comma for 3+ authors in `landing/home.html` and
+  `publication/single.html`, matching `citation_row.html`.
+  Two things to check if they ever matter: (a) the cover was fetched from
+  Amazon's image CDN because `assets.cambridge.org` was unreachable — it is the
+  same Cambridge cover art, credited to the publisher; (b) `publisher:` says
+  "New York: Cambridge University Press" to match the other Cambridge book, but
+  the place of publication was not verified for this title.
+- 2026-08-26, second round: Amazon links added to all three books.
+  New data archive at `/majorityopinions/` (files in
+  `static/data/majority-opinions/`, ~14.9 MB total). `links:` URLs in
+  publication front matter may now be **internal** — anything not starting with
+  `http` is passed through `relURL` in both `landing/home.html` and
+  `publication/single.html`, so it stays subpath-safe. Archive filenames: the
+  `.dta` files keep the authors' original names (they are what the codebook and
+  any replication materials refer to); the questionnaires were renamed from
+  "`2020 Questionnaire.pdf`" to `2020-questionnaire.pdf` only to get spaces out
+  of the URLs.
+- The owner described "four survey wave questionnaires", but five were supplied
+  (2020&ndash;2024, one per data wave); all five are published.
+- *Majority Opinions* is deliberately **not** in any
+  `data/research_areas.json` area — its subject (Supreme Court representation
+  of public opinion) does not fit the six existing areas, and inventing a
+  seventh was left to the owner.

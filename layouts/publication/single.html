@@ -7,7 +7,8 @@
     <p class="nm-pub-meta">
       {{ $authors := .Params.authors | default slice }}
       {{ $n := len $authors }}
-      {{ range $i, $a := $authors }}{{ if and (gt $n 1) (eq $i (sub $n 1)) (not $.Params.et_al) }} and {{ else if gt $i 0 }}, {{ end }}{{ if eq $a "Neil Malhotra" }}<span class="nm-owner">{{ $a }}</span>{{ else }}{{ $a }}{{ end }}{{ end }}{{ if .Params.et_al }}, et al.{{ end }}{{ if .Params.editor }} (editor){{ end }}
+      {{/* Oxford comma for 3+ authors, matching citation_row.html. */}}
+      {{ range $i, $a := $authors }}{{ if and (gt $n 1) (eq $i (sub $n 1)) (not $.Params.et_al) }}{{ if gt $n 2 }}, and {{ else }} and {{ end }}{{ else if gt $i 0 }}, {{ end }}{{ if eq $a "Neil Malhotra" }}<span class="nm-owner">{{ $a }}</span>{{ else }}{{ $a }}{{ end }}{{ end }}{{ if .Params.et_al }}, et al.{{ end }}{{ if .Params.editor }} (editor){{ end }}
       &middot; {{ .Date.Format "2006" }}
     </p>
     <p class="nm-pub-meta">
@@ -26,8 +27,11 @@
 
     {{ with .Params.links }}
       <div class="nm-pub-links">
+        {{/* External links pass through; internal ones (e.g. "majorityopinions/")
+             go through relURL so they stay correct under any base path. */}}
         {{ range . }}
-          <a class="nm-btn" href="{{ .url }}" rel="noopener">{{ .name }}</a>
+          {{ $href := cond (hasPrefix .url "http") .url (relURL .url) }}
+          <a class="nm-btn" href="{{ $href }}" rel="noopener">{{ .name }}</a>
         {{ end }}
       </div>
     {{ end }}

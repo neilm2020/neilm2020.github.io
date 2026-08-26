@@ -59,6 +59,25 @@ image into the same folder named `featured.jpg`. Books automatically appear in
 the Books section of the homepage (ordering is controlled by the `weight:`
 field — lower numbers first).
 
+## The *Majority Opinions* data archive
+
+The page at `/majorityopinions/` hosts the survey data, questionnaires, and
+codebook for the book. Two places control it:
+
+- **The files** live in `static/data/majority-opinions/`. To replace one, upload
+  the new file over the old one using the same name — nothing else to change.
+  File sizes shown on the page are read from disk at build time, so they update
+  themselves.
+- **The list of waves** lives in the front matter of
+  `content/majorityopinions/index.md`. To add a 2025 wave, upload
+  `supremecourtsurveydata2025_cleaned.dta` and `2025-questionnaire.pdf` into the
+  folder above, then add a matching four-line block to `waves:`.
+
+The publisher's summary is the body text of that same file. The link to the
+archive is the `Data Archive` entry under `links:` in
+`content/publication/majority-opinions/index.md` — internal `links:` URLs are
+written without a leading slash (here, `majorityopinions/`).
+
 ## Update the bio or contact info
 
 - Bio: edit `content/bio/index.md`
