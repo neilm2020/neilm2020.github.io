@@ -63,7 +63,7 @@ The site is forced light mode. A custom Hugo Blox color theme lives at
 
 | File | Role |
 |------|------|
-| `landing/home.html` | Hero (photo left / text right, stacked on mobile) + Books + research-area accordions (`<details>`, no JS) with a "Representative Publications" subtitle. Anchors `#books`, `#research-areas` have `scroll-margin-top`. |
+| `landing/home.html` | Hero (photo left / text right, stacked on mobile) + Books + research-area accordions (`<details>`; each has a stable `id="area-<slug>"`, and a small inline script closes any the browser reopened through state restoration — the markup itself is closed, so no-JS visitors are unaffected) with a "Representative Publications" subtitle. Anchors `#books`, `#research-areas` have `scroll-margin-top`. |
 | `publication/single.html` | Citation header, cover, link buttons, See Also. Publication-type labels are deliberately not shown. |
 | `majorityopinions/single.html` | Data archive for *Majority Opinions*: cover + publisher's summary, citation request (via `citation_row.html`), then files grouped as Survey Data / Questionnaires / Codebook. Waves come from the page's front matter; file sizes from `os.ReadDir` at build time. |
 | `_partials/filesize.html` | Bytes to a human string (`KB` under 1 MB, else `MB`). Context: an integer. |
@@ -107,6 +107,14 @@ even if the repo is renamed or moved to a user site.
   under Research Areas.
 
 ## Later revisions
+
+- 2026-12-11, follow-up: a visitor reported the first accordion open on
+  arrival although the served HTML had no `open` attribute. Cause: browsers
+  restore `<details>` state by position, so the newly inserted first area
+  inherited what the previous first area (Business and Society, which
+  carried `open` until 2026-08-26) had saved. Fixed two ways — stable
+  per-area `id`s so restoration keys on identity, and an inline script that
+  closes any area that comes back open. **Don't reintroduce `open` here.**
 
 - 2026-12-11: Replaced the C.V. PDF. Added a **Recent Publications** area, first
   in `data/research_areas.json`, holding four 2025/forthcoming articles. Added

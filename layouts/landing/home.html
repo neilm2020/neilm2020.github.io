@@ -61,7 +61,10 @@
     <p class="nm-section-sub">Representative Publications</p>
     {{ $pubPages := where site.RegularPages "Section" "publication" }}
     {{ range $i, $area := site.Data.research_areas.areas }}
-      <details class="nm-area">
+      {{/* Stable id per area: browsers that restore <details> state key it on
+           position, so without this a reordered or newly added area inherits
+           whatever the area previously in that slot had saved. */}}
+      <details class="nm-area" id="area-{{ $area.slug }}">
         <summary>{{ $area.name }}</summary>
         <div class="nm-area-body">
           <p class="nm-area-desc">{{ $area.description }}</p>
@@ -77,6 +80,22 @@
         </div>
       </details>
     {{ end }}
+
+    {{/* The server always sends every accordion closed. Browsers restore the
+         open state a visitor last left behind, on reload and on back, which
+         can re-open one on arrival. These areas are meant to start closed, so
+         undo that. Runs twice because restoration can land either before or
+         after parsing finishes; no-JS visitors already get closed markup. */}}
+    <script>
+      (function () {
+        function closeAreas() {
+          var open = document.querySelectorAll('details.nm-area[open]');
+          for (var i = 0; i < open.length; i++) { open[i].open = false; }
+        }
+        closeAreas();
+        document.addEventListener('DOMContentLoaded', closeAreas);
+      })();
+    </script>
   </section>
 
 </main>
