@@ -102,7 +102,7 @@
       {{- $ptypes := .page.Params.publication_types | default slice -}}
       {{- $kind := "Paper" -}}
       {{- if in $ptypes "book" }}{{ $kind = "Book" }}{{ else if in $ptypes "data" }}{{ $kind = "Dataset" }}{{ else if in $ptypes "software" }}{{ $kind = "Software" }}{{ else if in $ptypes "presentation" }}{{ $kind = "Presentation" }}{{ end }}
-      <li><span class="kind">{{ $kind }}</span><a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a> <span class="nm-cite-year">({{ .page.Date.Format "2006" }})</span></li>
+      <li><span class="kind">{{ $kind }}</span><a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a> <span class="nm-cite-year">({{ with .page.Params.status }}{{ . }}{{ else }}{{ .page.Date.Format "2006" }}{{ end }})</span></li>
     {{- end }}
     {{- range $external }}
       <li><span class="kind">Link</span><a href="{{ .url }}" rel="noopener">{{ .title }}</a></li>

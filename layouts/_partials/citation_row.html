@@ -14,7 +14,7 @@
   {{- end -}}
   {{- if $p.Params.et_al }}, et al{{ end -}}
   {{- if $p.Params.editor }} (editor){{ end -}}
-</span><span class="nm-cite-year">. {{ $p.Date.Format "2006" }}.</span>
+</span><span class="nm-cite-year">. {{ with $p.Params.status }}{{ . }}{{ else }}{{ $p.Date.Format "2006" }}{{ end }}.</span>
 {{- if $isBook }}
 <span class="nm-cite-title nm-cite-venue"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></span>. {{ with $p.Params.publisher }}{{ . }}.{{ end }}
 {{- else }}

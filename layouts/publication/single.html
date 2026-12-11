@@ -9,7 +9,7 @@
       {{ $n := len $authors }}
       {{/* Oxford comma for 3+ authors, matching citation_row.html. */}}
       {{ range $i, $a := $authors }}{{ if and (gt $n 1) (eq $i (sub $n 1)) (not $.Params.et_al) }}{{ if gt $n 2 }}, and {{ else }} and {{ end }}{{ else if gt $i 0 }}, {{ end }}{{ if eq $a "Neil Malhotra" }}<span class="nm-owner">{{ $a }}</span>{{ else }}{{ $a }}{{ end }}{{ end }}{{ if .Params.et_al }}, et al.{{ end }}{{ if .Params.editor }} (editor){{ end }}
-      &middot; {{ .Date.Format "2006" }}
+      &middot; {{ with .Params.status }}{{ . }}{{ else }}{{ .Date.Format "2006" }}{{ end }}
     </p>
     <p class="nm-pub-meta">
       {{ if in (.Params.publication_types | default slice) "book" }}

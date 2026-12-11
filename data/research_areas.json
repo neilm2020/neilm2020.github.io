@@ -1,6 +1,17 @@
 {
   "areas": [
     {
+      "slug": "recent-publications",
+      "name": "Recent Publications",
+      "description": "Recent and forthcoming articles.",
+      "publications": [
+        "affective-polarization-developments",
+        "political-unfriending",
+        "politics-of-small-business-owners",
+        "policy-impact-voter-mobilization"
+      ]
+    },
+    {
       "slug": "business-and-society",
       "name": "Business and Society",
       "description": "How businesses, executives, and economic elites engage with politics, regulation, and ethics.",

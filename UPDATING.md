@@ -30,6 +30,7 @@ and the site republishes itself automatically a minute or two after every change
    ---
    title: "Full Title of the Paper"
    date: 2026-01-01            # year of publication (month/day don't matter)
+   # status: "In press"        # only for forthcoming work; shown instead of the year
    authors:
      - "First Author"
      - "Neil Malhotra"

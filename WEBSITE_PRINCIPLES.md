@@ -37,6 +37,10 @@ The site is forced light mode. A custom Hugo Blox color theme lives at
   four large-team Facebook/Instagram Election Study papers, matching how the
   C.V. cites them), `editor` (renders "(editor)"), `journal`, `volume`,
   `number`, `pages`, `publisher` (books), `doi`, `links`, `tags`.
+- `status` is optional and **replaces the year** wherever a citation shows one
+  (`citation_row.html`, `publication/single.html`, See Also). Use it for
+  forthcoming work: `status: "In press"`. The page still needs a `date` —
+  Hugo sorts on it — but that date is then never displayed.
 - `tags` carry the research-area name; `data/research_areas.json` maps each of
   the six areas to its featured publication slugs. The homepage accordions
   read that file — a publication not listed there is only reachable through
@@ -103,6 +107,18 @@ even if the repo is renamed or moved to a user site.
   under Research Areas.
 
 ## Later revisions
+
+- 2026-12-11: Replaced the C.V. PDF. Added a **Recent Publications** area, first
+  in `data/research_areas.json`, holding four 2025/forthcoming articles. Added
+  the optional `status` field described above so "In press" shows where a year
+  normally would.
+  One flag: the C.V. entry for Iyengar et al., "Affective Polarization: Recent
+  Developments and Future Directions" (*Annual Review of Political Science*),
+  carries "22: 129-146" — the volume and pages of the authors' **2019** review
+  in the same journal, which is already on this site as
+  `content/publication/affective-polarization/`. Annual Reviews lists the new
+  one as forthcoming in Vol. 30 (review-in-advance posted 2 December 2026), so
+  it is published here with no volume or pages. Worth fixing in the C.V.
 
 - 2026-08-26: Research Areas accordions now all start **closed** (the first one
   previously carried `open`). Added the third book, *Majority Opinions*
